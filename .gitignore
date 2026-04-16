@@ -1,0 +1,100 @@
+# prison-pitch .gitignore
+# last updated: sometime in feb i think -- nope, april 3
+# TODO: ask Renata if compliance drafts go in /reports or /compliance_drafts (she keeps moving them)
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# virtualenvs -- please stop committing these, Marcus
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.virtualenv/
+
+# --- secrets / keys --- DO NOT COMMIT THESE (looking at you, past me)
+.env.local
+.env.*.local
+.env.production
+secrets.json
+secrets.yaml
+config/local_keys.py
+*_credentials.json
+service_account*.json
+# ugh почему я вечно это забываю
+*.pem
+*.key
+*.p12
+*.pfx
+
+# --- node (for the dashboard frontend that nobody told me we were adding) ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.next/
+out/
+.nuxt/
+dist/
+
+# --- compliance report drafts --- JIRA-8827
+# Fatima said keep these out of git until legal signs off
+compliance_drafts/
+reports/draft_*
+reports/*_UNREVIEWED*
+*.compliance.draft
+recidivism_model_output_draft*.pdf
+pitch_review_pending/
+
+# --- IDEs ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# --- test / coverage ---
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+
+# --- misc artifacts ---
+*.log
+*.pot
+*.mo
+celerybeat-schedule
+celerybeat.pid
+*.sqlite3
+# 이거 지우지 마 -- local db has seed data from the Rikers pilot
+# (the non-PII version, relax)
+local_dev.db
+
+# --- terraform (someone started this, never finished, CR-2291) ---
+*.tfstate
+*.tfstate.backup
+.terraform/
