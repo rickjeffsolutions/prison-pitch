@@ -1,36 +1,74 @@
-# Changelog
+# CHANGELOG
 
-All notable changes to PrisonPitch are documented here. I try to keep this up to date.
+All notable changes to PrisonPitch will be documented here.
+Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
----
-
-## [2.4.1] - 2026-03-28
-
-- Fixed a bug where mentor pairings with inactive case managers were still showing as "active" in the dashboard — this was causing confusion for facility coordinators and showing up wrong in the grant committee exports (#1337)
-- Compliance report generator now correctly handles facilities that switched case management systems mid-program-year; the join logic was just broken for that edge case
-- Minor fixes
+<!-- versioning: semver-ish. don't ask about the 0.9.1 gap, it's a long story (see #441) -->
 
 ---
 
-## [2.4.0] - 2026-02-09
+## [1.4.2] - 2026-04-18
 
-- Added seed fund disbursement tracking with approval workflow — facilities can now log partial disbursements, attach conditions, and flag holds for review without everything falling into a notes field (#892)
-- Reentry success metrics dashboard got a pretty significant overhaul; cohort filtering actually works now and you can break down outcomes by program track, which is what the grant committees kept asking for
-- Integrated with the Apricot/Social Solutions API so facilities on that stack don't have to double-enter inmate program enrollment data anymore (#441)
-- Performance improvements
+### Fixed
+- Mentor pairing algorithm was silently skipping participants with hyphenated last names — apparently split() on " " is not the same as split() on every kind of space. Rashida caught this, bless her. Fixes #839
+- Compliance report PDF export was generating blank pages on page 3 whenever the facility name exceeded 38 characters. Nobody noticed for six weeks. Six. Weeks.
+- Seed fund disbursement amounts were being rounded to nearest dollar instead of nearest cent, causing $0.01–$0.47 discrepancies per transaction. Small number, big problem when the auditors see it. CR-2291
+- Date formatting in disbursement confirmation emails was outputting `NaN/NaN/NaN` in Firefox — classic, honestly
+
+### Changed
+- Mentor pairing now factors in timezone proximity (±2hrs) as a soft constraint. Kofi pushed for this since March, he was right
+- Compliance report now includes facility region codes per the updated DOJ integration spec (2026 Q1 revision)
+- Seed fund batch processor refactored to handle partial failures without rolling back the whole batch. was losing sleep over the atomicity thing — this is better now even if it's not perfect
+<!-- TODO: ask Tomasz if we should be using idempotency keys on the Stripe side here, feels sketchy -->
+
+### Added
+- Mentor matching now surfaces a "compatibility confidence score" in the admin dashboard. UI is rough but functional
+- New webhook endpoint `/api/v2/disbursement/notify` for facility coordinators. documented in the wiki (sort of)
+- Export to CSV on the compliance report page, finally. only took 8 months and JIRA-8827
 
 ---
 
-## [2.3.2] - 2025-11-14
+## [1.4.1] - 2026-03-02
 
-- Business plan submission workflow now supports multi-stage review with per-stage feedback — mentors were doing this in email anyway so I figured I should just build it in (#788)
-- Fixed the PDF export for compliance reports; margins were getting clipped on the second page and a couple facilities reported the signature block was missing entirely, which is not great
-- Minor fixes
+### Fixed
+- Login redirect loop when SSO token expired mid-session
+- Facility admin couldn't delete draft cohorts if any participant had been soft-deleted (#801)
+
+### Changed
+- Upgraded node deps — mostly security patches, nothing exciting
 
 ---
 
-## [2.2.0] - 2025-08-03
+## [1.4.0] - 2026-01-19
 
-- First pass at the mentor pairing engine — matches participants to mentors based on business sector, facility location, and mentor availability windows; it's not perfect but it's way better than the spreadsheet most coordinators were using (#504)
-- Added role-based access so facility staff, external mentors, and program directors all see the right slice of the platform without me having to hack permissions per account
-- Rewrote the grant report templates from scratch based on feedback from three facilities who actually tried to submit them; apparently the old format didn't map to what OJJDP and BJA want to see at all
+### Added
+- Seed fund disbursement module (beta). real money, please test carefully
+- Bulk mentor import via CSV (finally)
+- Compliance reporting dashboard v1 — very rough but Priya said ship it
+
+### Fixed
+- Mobile layout was completely broken on the cohort selection screen, embarrassing
+- Participant profile photos were being stored uncompressed. discovered this when S3 costs spiked in December. oops
+
+---
+
+## [1.3.x] - 2025
+
+<!-- não vou documentar cada patch do 1.3, foi um período caótico -->
+<!-- v1.3.0 through v1.3.8 — mentor matching MVP, facility onboarding flow, LOTS of bugfixes -->
+<!-- see git log if you really need the history, it's all there -->
+
+---
+
+## [1.2.0] - 2025-06-04
+
+### Added
+- Initial mentor directory
+- Application intake form (replaces the Google Form situation, RIP)
+- Basic admin panel
+
+---
+
+## [1.0.0] - 2025-02-11
+
+initial launch. it worked. barely.
